@@ -159,6 +159,7 @@ void SHorseGameWidget::LoadAudio()
 	SfxDeal.Reset(LoadObject<USoundBase>(nullptr, TEXT("/Game/Audio/sfx_deal.sfx_deal")));
 	SfxChip.Reset(LoadObject<USoundBase>(nullptr, TEXT("/Game/Audio/sfx_chip.sfx_chip")));
 	SfxCheck.Reset(LoadObject<USoundBase>(nullptr, TEXT("/Game/Audio/sfx_check.sfx_check")));
+	SfxFold.Reset(LoadObject<USoundBase>(nullptr, TEXT("/Game/Audio/sfx_fold.sfx_fold")));
 	SfxWin.Reset(LoadObject<USoundBase>(nullptr, TEXT("/Game/Audio/sfx_win.sfx_win")));
 	SfxLose.Reset(LoadObject<USoundBase>(nullptr, TEXT("/Game/Audio/sfx_lose.sfx_lose")));
 }
@@ -166,8 +167,26 @@ void SHorseGameWidget::LoadAudio()
 void SHorseGameWidget::PlaySfx(USoundBase* Sound)
 {
 	if (!Sound) return;
+	SfxQueue.Add(Sound);
+	if (bSfxPlaying) return;
+	bSfxPlaying = true;
+	PlayNextSfx(0.0, 0.f);
+	RegisterActiveTimer(0.13f, FWidgetActiveTimerDelegate::CreateSP(this, &SHorseGameWidget::PlayNextSfx));
+}
+
+EActiveTimerReturnType SHorseGameWidget::PlayNextSfx(double CurrentTime, float DeltaTime)
+{
+	if (SfxQueue.IsEmpty())
+	{
+		bSfxPlaying = false;
+		return EActiveTimerReturnType::Stop;
+	}
+	USoundBase* Sound = SfxQueue[0];
+	SfxQueue.RemoveAt(0);
 	UWorld* W = (GEngine && GEngine->GameViewport) ? GEngine->GameViewport->GetWorld() : nullptr;
-	if (W) UGameplayStatics::PlaySound2D(W, Sound);
+	// A slight change of pitch each time keeps repeated chips and cards from sounding mechanical.
+	if (W) UGameplayStatics::PlaySound2D(W, Sound, 0.84f, FMath::FRandRange(0.96f, 1.04f));
+	return EActiveTimerReturnType::Continue;
 }
 
 // ---------------- Flow ----------------
@@ -532,7 +551,8 @@ void SHorseGameWidget::EndHandByFold(bool bPlayerFolded)
 	const int32 thePot = Pot;
 	if (bPlayerFolded) { AwardPot(0, thePot); ResultLine = FString::Printf(TEXT("You folded. Opponent takes $%d."), thePot); }
 	else { AwardPot(thePot, 0); ResultLine = FString::Printf(TEXT("Opponent folds. You take $%d!"), thePot); }
-	PlaySfx(bPlayerFolded ? SfxLose.Get() : SfxWin.Get());
+	PlaySfx(SfxFold.Get());
+	PlaySfx(bPlayerFolded ? SfxChip.Get() : SfxWin.Get());
 	Refresh();
 }
 
