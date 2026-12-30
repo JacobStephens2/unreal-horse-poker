@@ -1,9 +1,10 @@
+import os
 import unreal
 
-SRC = "/Users/admin/UnrealProjects/CardGame/SourceAudio"
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "SourceAudio")
 DEST = "/Game/Audio"
 
-files = ["poker_theme", "sfx_deal", "sfx_chip", "sfx_check", "sfx_win", "sfx_lose"]
+files = ["poker_theme", "sfx_deal", "sfx_chip", "sfx_check", "sfx_fold", "sfx_win", "sfx_lose"]
 
 tasks = []
 for f in files:

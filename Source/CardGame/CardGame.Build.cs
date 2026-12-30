@@ -9,6 +9,7 @@ public class CardGame : ModuleRules
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
 			"Core",
+			"ApplicationCore",
 			"CoreUObject",
 			"Engine",
 			"InputCore",

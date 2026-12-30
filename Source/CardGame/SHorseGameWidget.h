@@ -116,10 +116,15 @@ private:
 	TStrongObjectPtr<USoundBase> SfxDeal;
 	TStrongObjectPtr<USoundBase> SfxChip;
 	TStrongObjectPtr<USoundBase> SfxCheck;
+	TStrongObjectPtr<USoundBase> SfxFold;
 	TStrongObjectPtr<USoundBase> SfxWin;
 	TStrongObjectPtr<USoundBase> SfxLose;
 	void LoadAudio();
+	// Sounds from the same turn wait here so they play one after another.
+	TArray<USoundBase*> SfxQueue;
+	bool bSfxPlaying = false;
 	void PlaySfx(USoundBase* Sound);
+	EActiveTimerReturnType PlayNextSfx(double CurrentTime, float DeltaTime);
 
 	// ---- Card / hand helpers ----
 	static FString CardLabel(int32 Card);

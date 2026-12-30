@@ -1,8 +1,9 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "",
+	"EngineAssociation": "5.9",
 	"Category": "",
-	"Description": "Sample 2D card game (Slate UI) for Android",
+	"Description": "HORSE poker with a Slate UI, for Android and Mac",
+	"DisableEnginePluginsByDefault": true,
 	"Modules": [
 		{
 			"Name": "CardGame",
@@ -13,7 +14,22 @@
 	"Plugins": [
 		{
 			"Name": "PythonScriptPlugin",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "Cascade",
 			"Enabled": true
+		},
+		{
+			"Name": "NNERuntimeORT",
+			"Enabled": false
+		},
+		{
+			"Name": "NNEDenoiser",
+			"Enabled": false
 		}
 	]
 }
