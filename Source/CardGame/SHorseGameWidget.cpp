@@ -107,15 +107,17 @@ void SHorseGameWidget::Construct(const FArguments& InArgs)
 	ChildSlot
 	[
 		SNew(SBorder)
-		.HAlign(HAlign_Center).VAlign(VAlign_Center)
+		.VAlign(VAlign_Center)
 		.BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
 		.BorderBackgroundColor(FLinearColor(0.05f, 0.32f, 0.16f, 1.f))
 		.Padding(FMargin(16))
 		[
 			SNew(SVerticalBox)
 
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(4)
-			[ SAssignNew(BannerText, STextBlock).Font(BannerFont).ColorAndOpacity(FLinearColor::White) ]
+			// The two longest lines wrap when the window is narrow.
+			+ SVerticalBox::Slot().AutoHeight().Padding(4)
+			[ SAssignNew(BannerText, STextBlock).Font(BannerFont).ColorAndOpacity(FLinearColor::White)
+				.AutoWrapText(true).Justification(ETextJustify::Center) ]
 
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(4)
 			[ SAssignNew(InfoText, STextBlock).Font(InfoFont).ColorAndOpacity(FLinearColor(1.f,0.95f,0.7f,1.f)) ]
@@ -133,8 +135,9 @@ void SHorseGameWidget::Construct(const FArguments& InArgs)
 			// Status / result
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(4)
 			[ SAssignNew(StatusText, STextBlock).Font(InfoFont).ColorAndOpacity(FLinearColor::White) ]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(4)
-			[ SAssignNew(ResultText, STextBlock).Font(InfoFont).ColorAndOpacity(FLinearColor(0.7f,1.f,0.7f,1.f)) ]
+			+ SVerticalBox::Slot().AutoHeight().Padding(4)
+			[ SAssignNew(ResultText, STextBlock).Font(InfoFont).ColorAndOpacity(FLinearColor(0.7f,1.f,0.7f,1.f))
+				.AutoWrapText(true).Justification(ETextJustify::Center) ]
 
 			// Player
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(2)

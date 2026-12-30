@@ -1,6 +1,6 @@
-# HORSE Poker (Unreal Engine, Android and Mac)
+# HORSE Poker (Unreal Engine, for the browser, Mac and Android)
 
-A sample **HORSE poker** game built with **Unreal Engine**, packaged for **Android** and **Mac**. Play it or see its Bevy and Unity versions at [horse.stephens.page](https://horse.stephens.page/). The UI is written entirely in C++ with Slate — no Blueprint assets — so the whole game is plain text in `Source/`.
+A sample **HORSE poker** game built with **Unreal Engine**, for the **browser**, **Mac** and **Android**. [Play it in your browser](https://horse.stephens.page/unreal/), or see its Bevy and Unity versions at [horse.stephens.page](https://horse.stephens.page/). The UI is written entirely in C++ with Slate — no Blueprint assets — so the whole game is plain text in `Source/`.
 
 ## The game
 
@@ -39,10 +39,24 @@ Looping background music plus sound effects (card deal, chip/bet, check, fold, w
 | `Source/CardGame/SHorseGameWidget.*` | The Slate UI, HORSE rotation, betting state machine, AI, showdown/pot split |
 | `Source/CardGame/CardGamePlayerController.*` | Adds the widget to the viewport, sets touch/UI input |
 | `Source/CardGame/CardGameGameModeBase.*` | Default game mode wiring |
-| `Config/` | Project, Android and Mac packaging settings |
+| `Config/`, `Platforms/` | Project and packaging settings; the browser version's are in `Platforms/Wasm/` |
 | `Build/Mac/Resources/` | Mac icon and sandbox entitlements |
 | `build_mac.sh` | Builds, signs and packs the Mac version |
+| `build_web.sh` | Builds the browser version |
+| `Build/Wasm/make_page.py` | Adds the site's top bar and sound switch to Unreal's web page |
 | `Content/Maps/Main.umap` | Minimal startup level |
+
+## Building the browser version
+
+Requires UE 5.9 with its web module (Epic Games Launcher: Unreal Engine 5.9 > Manage modules and plugins) and Emscripten 6.0.10.
+
+```bash
+WASM_EMSDK_ROOT=/path/to/emsdk ./build_web.sh
+```
+
+Output: `Archive/Wasm`, a folder of plain files. The game runs on several threads, so the web server has to send the headers in `Archive/Wasm/_headers`, answer requests for part of a file, and not compress files itself. `Archive/Wasm` holds each texture twice, for computers and for phones, and the page fetches the kind the player's device can use.
+
+To try it locally, run `sh Archive/play-cardgame.sh`.
 
 ## Building the Mac app
 

@@ -2,7 +2,7 @@
 	"FileVersion": 3,
 	"EngineAssociation": "5.9",
 	"Category": "",
-	"Description": "HORSE poker with a Slate UI, for Android and Mac",
+	"Description": "HORSE poker with a Slate UI, for the browser, Mac and Android",
 	"DisableEnginePluginsByDefault": true,
 	"Modules": [
 		{

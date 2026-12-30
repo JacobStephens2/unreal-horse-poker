@@ -9,5 +9,11 @@ public class CardGameTarget : TargetRules
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
 		ExtraModuleNames.Add("CardGame");
+
+		// Leave out what a card game in a browser never uses, to keep the download small.
+		if (Target.Platform.ToString() == "Wasm")
+		{
+			ApplyTrimProfile("WebMinimal");
+		}
 	}
 }
