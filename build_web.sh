@@ -27,7 +27,8 @@ uat() {
 }
 # Computers and phones need textures in different formats. Build the game once,
 # pack it for each, then join the two. A player only downloads the set they need.
-uat -build -cook -stagingdirectory="$PWD/Saved/Web/Bc"
-uat -skipbuild -cook -cookflavor=ASTC -stagingdirectory="$PWD/Saved/Web/Astc"
+# Compressing is slow, so leave it to the last step.
+uat -build -cook -WasmNoBrotli -stagingdirectory="$PWD/Saved/Web/Bc"
+uat -skipbuild -cook -cookflavor=ASTC -WasmNoBrotli -stagingdirectory="$PWD/Saved/Web/Astc"
 uat -skipbuild -skipcook -stagingdirectory="$PWD/Saved/Web/Bc" \
   -WasmAddTextureSet="$PWD/Saved/Web/Astc/Wasm_ASTC" -archive -archivedirectory="$PWD/Archive"
